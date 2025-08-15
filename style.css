@@ -1,0 +1,226 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: #1a1a2e;
+  color: #fff;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a2e;
+  background: -webkit-linear-gradient(to right, #1a1a2e, #364969);
+  background: linear-gradient(to right, #1a1a2e, #364969);
+  overflow: hidden;
+  position: relative;
+  transition: background 1.5s ease;
+}
+
+#weather-effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.effect-sun {
+  width: 150px;
+  height: 150px;
+  background: #ffd700;
+  border-radius: 50%;
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 50px #ffd700, 0 0 100px #ffa500;
+  animation: sun-pulse 6s ease-in-out infinite alternate;
+}
+
+.effect-clouds {
+  width: 300%;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg width="400" height="200" xmlns="http://www.w3.org/2000/svg"><g><circle cx="50" cy="150" r="30" fill="white"/><circle cx="100" cy="100" r="40" fill="white"/><circle cx="170" cy="150" r="50" fill="white"/><circle cx="250" cy="120" r="45" fill="white"/><circle cx="330" cy="150" r="35" fill="white"/></g></svg>')
+    repeat-x;
+  background-size: 150px 100px;
+  animation: cloud-move 60s linear infinite;
+}
+
+.effect-rain {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  box-shadow: -20px 50px 0 0 #a8c6f2, -50px 200px 0 0 #a8c6f2,
+    -80px 120px 0 0 #a8c6f2, -120px 80px 0 0 #a8c6f2, -150px 250px 0 0 #a8c6f2,
+    -180px 150px 0 0 #a8c6f2;
+  animation: rain-fall 1.5s linear infinite;
+}
+
+.weather-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  padding: 40px;
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  color: #c4d7ff;
+  margin-bottom: 25px;
+  font-size: 2.2em;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  padding: 14px 20px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #e0e0e0;
+  border-radius: 10px 0 0 10px;
+  font-size: 16px;
+  outline: none;
+  width: 70%;
+  transition: background-color 0.3s;
+}
+
+.search-box input::placeholder {
+  color: #a0a0b0;
+}
+
+.search-box input:focus {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.search-box button {
+  background-color: #82aaff;
+  color: #1e1e2d;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 0 10px 10px 0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.search-box button:hover {
+  background-color: #a4c4ff;
+}
+
+.search-box button:active {
+  transform: scale(0.98);
+}
+
+.weather-info {
+  display: none;
+  animation: fadeIn 1.2s ease-in-out;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.weather-info h2 {
+  font-size: 2.8em;
+  margin: 0;
+  color: #c4d7ff;
+}
+
+.weather-info p {
+  margin: 8px 0;
+  font-size: 1.2em;
+  color: #b0b0c0;
+}
+
+.weather-info .temperature {
+  font-size: 4.5em;
+  font-weight: 600;
+  color: #82aaff;
+  margin: 15px 0;
+}
+
+.message-box {
+  display: none;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: rgba(255, 204, 204, 0.8);
+  color: #d9534f;
+  animation: fadeIn 0.5s;
+}
+
+.loading-message {
+  display: none;
+  font-size: 1.2em;
+  color: #a0a0b0;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sun-pulse {
+  from {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 50px #ffd700, 0 0 100px #ffa500;
+  }
+  to {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 0 70px #ffd700, 0 0 120px #ffa500;
+  }
+}
+
+@keyframes cloud-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes rain-fall {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
